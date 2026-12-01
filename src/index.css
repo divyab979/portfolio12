@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+
+.font-pixel {
+  font-family: 'Pixelify Sans', 'Press Start 2P', cursive, monospace;
+}
+
+.font-arcade {
+  font-family: 'Outfit', 'VT323', system-ui, -apple-system, sans-serif;
+}
+
+.font-press-start {
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+}
+
+
+:root {
+  /* Diviya's Arcade Master Palette */
+  --bg-midnight: #17121F;
+  --surface-deep: #24182F;
+  --surface-dark: #352341;
+  --surface-plum: #4A315C;
+  --border-muted: #6D527C;
+
+  --accent-pink-primary: #F47FA6;
+  --accent-bubblegum: #FF9FBD;
+  --accent-soft-pink: #FFB3C7;
+  --accent-deep-rose: #D95778;
+
+  --accent-lavender: #B58BC7;
+  --accent-soft-lavender: #CDB4DB;
+  --accent-deep-lavender: #805B9C;
+
+  --text-cream: #FFF5E9;
+  --text-warm-white: #FFF9F5;
+  --text-secondary: #C8BEC9;
+  --text-muted: #8A7F8D;
+  --pixel-black: #111014;
+
+  --win-gray: #c0c0c0;
+  --win-gray-dark: #808080;
+  --win-gray-light: #ffffff;
+  --win-blue: #000080;
+  --win-blue-light: #1084d0;
+  --win-blue-text: #ffffff;
+  --win-black: #000000;
+  --win-desktop-bg: #17121F;
+  --crt-scanline-opacity: 0.15;
+  --font-retro: "MS Sans Serif", "Geneva", "Tahoma", -apple-system, sans-serif;
+  --font-mono: "Courier New", "Courier", monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-midnight);
+  color: var(--text-cream);
+  font-family: var(--font-retro);
+  font-size: 14px;
+  overflow: hidden;
+}
+
+/* Accessibility Focus Ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-pink-primary) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Retro Windows 95 3D Border Effects */
+.win-border-outset {
+  border-top: 2px solid var(--win-gray-light);
+  border-left: 2px solid var(--win-gray-light);
+  border-right: 2px solid var(--win-gray-dark);
+  border-bottom: 2px solid var(--win-gray-dark);
+  box-shadow: inset 1px 1px 0px #dfdfdf, inset -1px -1px 0px #000000;
+}
+
+.win-border-inset {
+  border-top: 2px solid var(--win-gray-dark);
+  border-left: 2px solid var(--win-gray-dark);
+  border-right: 2px solid var(--win-gray-light);
+  border-bottom: 2px solid var(--win-gray-light);
+  box-shadow: inset 1px 1px 0px #000000, inset -1px -1px 0px #dfdfdf;
+  background-color: #ffffff;
+}
+
+.win-titlebar {
+  background: linear-gradient(90deg, var(--win-blue) 0%, var(--win-blue-light) 100%);
+  color: var(--win-blue-text);
+  font-weight: bold;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.5px;
+}
+
+.win-titlebar.inactive {
+  background: var(--win-gray-dark);
+  color: #c0c0c0;
+}
+
+/* Retro CRT Overlay Effect */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  opacity: var(--crt-scanline-opacity);
+}
+
+.crt-curvature {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom Scrollbar for Retro Windows Feel */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+  background-color: #dfdfdf;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--win-gray);
+  border-top: 2px solid var(--win-gray-light);
+  border-left: 2px solid var(--win-gray-light);
+  border-right: 2px solid var(--win-gray-dark);
+  border-bottom: 2px solid var(--win-gray-dark);
+}
+
+::-webkit-scrollbar-button {
+  background-color: var(--win-gray);
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--win-gray-light);
+  border-left: 2px solid var(--win-gray-light);
+  border-right: 2px solid var(--win-gray-dark);
+  border-bottom: 2px solid var(--win-gray-dark);
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+/* Printable Paper Resume Mode styling */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

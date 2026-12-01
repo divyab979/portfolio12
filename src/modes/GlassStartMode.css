@@ -1,0 +1,167 @@
+/* Boot start screen — aligned with DevCommunity GameMenus reference + portfolio glass overlay */
+
+.boot-start {
+  animation: boot-fade-in 600ms ease-out both;
+}
+
+.boot-start__glass {
+  backdrop-filter: blur(24px);
+  background: rgb(23 18 31 / 0.55);
+  border: 6px solid rgb(109 82 124 / 0.3);
+  box-shadow: inset 0 0 120px rgb(23 18 31 / 0.7);
+}
+
+.boot-start__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.boot-start__logo-wrap {
+  overflow: hidden;
+  height: clamp(4.5rem, 22vw, 7.75rem);
+  width: min(92vw, 34rem);
+  margin-inline: auto;
+}
+
+.boot-start__logo {
+  display: block;
+  width: min(92vw, 34rem);
+  height: auto;
+  max-width: none;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: top center;
+  animation: boot-logo-enter 800ms ease-out both, boot-logo-float 4s ease-in-out infinite;
+}
+
+.boot-start__prompt {
+  font-family: 'Pixelify Sans', 'Press Start 2P', cursive, monospace;
+  font-size: clamp(0.75rem, 2.8vw, 1.35rem);
+  color: var(--text-cream);
+  margin-top: 0.25rem;
+  animation: boot-title-enter 1s ease-out 200ms both, boot-title-pulse 2.5s ease-in-out 1.5s infinite;
+}
+
+.boot-start__social-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.boot-start__social-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+  border-radius: 0.5rem;
+  transform: scale(0.6);
+  transition: transform 200ms ease;
+}
+
+.boot-start__social-link:hover,
+.boot-start__social-link:focus-visible {
+  transform: scale(0.8);
+}
+
+.boot-start__social-sprite {
+  position: absolute;
+  inset: 0;
+  width: 180px;
+  height: 90px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+.boot-start__social-link:hover .boot-start__social-sprite,
+.boot-start__social-link:focus-visible .boot-start__social-sprite {
+  background-position: -90px 0;
+}
+
+.boot-start__credits {
+  font-family: 'Pixelify Sans', 'Press Start 2P', cursive, monospace;
+  font-size: clamp(0.65rem, 2vw, 1rem);
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.boot-start__enter-hint {
+  position: absolute;
+  bottom: clamp(1rem, 4vh, 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: 'Pixelify Sans', 'Press Start 2P', cursive, monospace;
+  font-size: clamp(0.6rem, 2.2vw, 0.8rem);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  animation: boot-title-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes boot-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-logo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes boot-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes boot-title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes boot-title-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-start,
+  .boot-start__logo,
+  .boot-start__prompt,
+  .boot-start__enter-hint {
+    animation: none !important;
+  }
+}
